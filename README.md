@@ -12,7 +12,7 @@
 
 **From "AI tool I prompt" to "AI coworker I delegate to"**
 
-*A hands-on session for finance leaders by [April Dunnam](https://youtube.com/@aprildunnam), Principal Cloud Advocate · Microsoft*
+*A hands-on session by [April Dunnam](https://youtube.com/@aprildunnam), Principal Cloud Advocate · Microsoft*
 
 <br/>
 
@@ -28,8 +28,8 @@ Everything from the session in one place — so you can go from watching to doin
 
 | | |
 |---|---|
-| 📄 **Session deck** | The full slide deck as PDF |
-| ⚡ **Copy-paste prompts** | 8 Finance scenarios ready to use Monday |
+| 📄 **Session deck** | The full slide deck |
+| ⚡ **Copy-paste prompts** | 8 Finance scenarios ready to use |
 | 🔧 **Starter skills** | 4 pre-built `.md` skill files to drop into OneDrive |
 | 🎯 **Challenges** | The two hands-on challenges from the session |
 | 💡 **Pro tips** | What separates occasional users from daily reliers |
@@ -40,7 +40,7 @@ Everything from the session in one place — so you can go from watching to doin
 
 ## 📄 Session Materials
 
-- **[📥 Download Session Deck (PDF)](./copilot-cowork-lab-finance.pdf)**
+- **[📥 Download Session Deck (PDF)](./assets/copilot-cowork-lab-finance.pptx)**
 - **Open Cowork:** Teams → M365 Copilot app → Cowork in left nav, or go to [m365.cloud.microsoft](https://m365.cloud.microsoft)
 
 ### What We Covered
@@ -382,9 +382,6 @@ Attach your formatting template, a sample output, your team roster, a data dicti
 **Scheduled tasks run fresh at trigger time — not from a cached snapshot**
 Your Friday 4pm brief reads whatever is actually in your inbox at 4pm on Friday. Always current, never stale.
 
-**Share a file or folder → Cowork can use it immediately. No IT ticket.**
-Cowork inherits your exact M365 permissions. The moment a colleague shares a SharePoint folder with you, its content is live in your skills and conversations.
-
 ---
 
 ## 🔄 Cowork or Standard M365 Copilot?
@@ -404,7 +401,7 @@ Both are useful. Here's how to decide quickly.
 
 ---
 
-## 🗓️ Your Monday Action Plan
+## 🗓️ Your Action Plan
 
 | Timeline | Action | Time investment |
 |----------|--------|-----------------|
