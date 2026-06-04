@@ -138,43 +138,87 @@ Skills are `.md` files stored at `OneDrive > [Your Name] – Microsoft > Documen
 
 ---
 
-### Skill 1 · Weekly Close Brief
+### Skill 1 · Variance Flash Report
 
-`skills/weekly-close-brief/SKILL.md`
+`skills/variance-flash-report/SKILL.md`
 
 ```markdown
 ---
-name: weekly-close-brief
-description: Summarizes this week's close-related emails and Teams messages, groups open items by owner, flags anything at risk, and drafts a status update for the controller. Use when asked for a close update, close status, or close summary.
+name: variance-flash-report
+description: Builds a formatted variance flash report comparing actuals to plan. Use when asked to build a variance report, flash report, actuals vs plan, or budget vs actuals. Produces a structured Excel file with metrics, variances, flags, and narrative notes.
 ---
 
-# Weekly Close Brief
+# Variance Flash Report
 
 ## Goal
-A concise close status update ready to share with the controller or VP Finance — what's done, what's outstanding, what's at risk.
+Produce a ready-to-share Excel variance report that a CFO or VP Finance could open and immediately understand — no manual reformatting required. The output should follow the standard structure every time so recipients know exactly where to look.
 
-## Instructions
-1. Check emails related to month-end close, subledger submissions, or close status from the past 5 business days.
-2. Check the finance Teams channel for close-related messages from the past 5 days.
-3. Group open items by owner and status (complete / in progress / at risk).
-4. Flag anything overdue or at risk of missing the close deadline.
-5. Draft a 3-paragraph status update in a confident, direct tone suitable for the controller or VP Finance.
+## Sources to Check
+1. Most recent actuals file in the Finance SharePoint folder (look for filenames containing "actuals," "close," or the current month/quarter)
+2. Budget or plan file (look for "budget," "plan," or "forecast" in the Finance SharePoint folder)
+3. Any emails this week referencing actuals, variances, or close numbers
+4. Teams messages from the finance channel referencing updated figures
 
-## Output Format
-**Close Status — Week of [Date]**
+If specific files or numbers are provided in the conversation, use those instead.
 
-**Overall:** [Green / Amber / Red] — [one-line headline]
+## Excel Structure to Build
 
-**Complete:**
-- [Item] — [Owner]
+### Tab 1: Variance Summary
+Build a table with these exact columns in this order:
+| Category | Metric | Budget ($K) | Actual ($K) | Variance ($K) | Variance % | Flag | Notes |
 
-**In progress / at risk:**
-- [Item] — [Owner] — [Due date] — [Risk note if any]
+**Rows to include (standard finance P&L structure):**
+- Revenue section header (bold, shaded)
+  - Product Revenue
+  - Services Revenue
+  - SaaS / Subscriptions
+  - **Total Revenue** (bold, subtotal)
+- Operating Expenses section header (bold, shaded)
+  - Compensation & Benefits
+  - Cost of Goods Sold
+  - Sales & Marketing
+  - Research & Development
+  - General & Administrative
+  - **Total OpEx** (bold, subtotal)
+- **EBITDA** (bold, calculated row)
+- **EBITDA Margin %** (bold, calculated row)
 
-**Recommended actions:**
-- [Action] — [Owner] — [By when]
+**Flag logic (populate the Flag column):**
+- ✅ Favorable — actual better than budget (revenue over / expense under)
+- ⚠️ Watch — variance between 3–7% unfavorable
+- 🔴 Over — variance greater than 7% unfavorable or any item flagged in emails as escalation
 
-Under 300 words. Professional but direct — no filler.
+**Formatting rules:**
+- Unfavorable variances in red text
+- Favorable variances in green text
+- Section headers: dark navy fill, white text
+- Subtotal rows: light blue fill, bold
+- Alternate row shading on detail rows
+- Freeze panes at row 5 (below column headers)
+- Number format: #,##0 for dollar amounts, 0.0% for percentages
+
+### Tab 2: Variance Notes
+A plain table with three columns: Metric | Driver | Action Required
+
+For each 🔴 or ⚠️ flagged item, write a concise one-sentence explanation of the driver and note whether action is required or it's a timing/explanation item.
+
+### Tab 3: Trend (if prior period data is available)
+A simple table showing the current metric vs. the prior 2 periods. If data is not available, leave this tab with a note: "Add prior period data here."
+
+## Narrative Block
+After the Excel is created, produce a short narrative block (5–7 bullets) summarizing:
+- The headline number (revenue beat/miss, EBITDA position)
+- The top 2–3 variance drivers
+- Any items requiring executive attention
+- Recommended framing for the CFO (e.g., "timing shift," "one-time item," "run-rate concern")
+
+Label this: **CFO Talking Points — [Period]**
+
+## Output Instruction
+Create the Excel file, then paste the CFO Talking Points block directly in the chat so it's ready to copy into an email or deck without opening the file.
+
+## Tone & Audience
+Direct and factual. Numbers first, explanation second. This goes to finance leadership — no softening language, no filler. If a variance is bad, say it plainly and say what's being done about it.
 ```
 
 ---
@@ -218,12 +262,140 @@ Under 200 words. Post to Teams so it's waiting when the day starts.
 
 ---
 
-### Skill 3 · VP Update Draft
+### Skill 3 · Executive Update Deck
 
-`skills/vp-update-draft/SKILL.md`
+`skills/executive-update-deck/SKILL.md`
 
 ```markdown
 ---
+name: executive-update-deck
+description: Builds a structured executive update PowerPoint deck from numbers, meeting notes, or a topic brief. Use when asked to build an exec deck, leadership update, CFO presentation, board update, or quarterly business review slides. Follows a fixed 5-slide structure every time.
+---
+
+# Executive Update Deck
+
+## Goal
+Produce a polished, ready-to-present PowerPoint deck that follows the same proven structure every time — so reviewers know exactly what's on each slide and presenters don't have to rebuild the architecture from scratch. This is the deck you send to the CFO, present to the board, or use for a QBR.
+
+## Fixed 5-Slide Structure
+Every deck this skill builds follows this structure. Do not add slides. Do not reorder. If content is thin for a slide, fill it with what's available and note what the presenter should add.
+
+---
+
+### Slide 1: Situation & Headline
+**Purpose:** One slide, one message. What is the overall status and what's the single most important thing the audience needs to know?
+
+**Content to include:**
+- A one-line headline that a CFO could read in 3 seconds and know the state of affairs (e.g., "Q2 revenue beat by 5.1%; EBITDA margin 1.9 pts below target — one-time cost event, no run-rate concern")
+- An overall traffic light: 🟢 On Track / 🟡 Watch / 🔴 Needs Attention
+- Period covered and date prepared
+- Presenter name and distribution
+
+**Design note:** This slide sets the tone. The headline should be confident and specific — not "Q2 Results Update."
+
+---
+
+### Slide 2: Key Numbers
+**Purpose:** The metrics that matter, laid out so comparisons are instant.
+
+**Content to include:**
+Build a 2×3 or 2×4 grid of metric cards. Each card contains:
+- Metric name
+- Actual value (large, prominent)
+- vs. Budget/Plan comparison
+- Variance amount and percentage
+- A directional indicator (↑ favorable / ↓ unfavorable)
+
+**Standard metrics to include if data is available:**
+- Total Revenue
+- Total Operating Expenses
+- EBITDA
+- EBITDA Margin %
+- Cash / Burn Rate (if relevant)
+- New ACV or ARR (if revenue-generating entity)
+
+If specific metrics are provided in the conversation, use those instead of the defaults.
+
+---
+
+### Slide 3: What Changed — Variance Deep Dive
+**Purpose:** Explain the numbers from Slide 2. Every meaningful variance gets a plain-language driver.
+
+**Content to include:**
+For each flagged variance (anything over 5% unfavorable or specifically called out):
+- Line item name
+- Variance amount
+- One-sentence driver explanation
+- Classification: Timing | One-Time | Run-Rate Concern | Favorable
+- Action being taken (or "No action required — timing only")
+
+Format as a clean table or card layout — not a wall of bullets.
+
+**Framing rule:** Classify every variance as one of the four types above. This forces precision and makes the CFO conversation much faster.
+
+---
+
+### Slide 4: Risks & Decisions Needed
+**Purpose:** What does the audience need to know, decide, or approve before the next meeting?
+
+**Content to include:**
+Two sections on one slide:
+
+**Risks / Items to Watch:**
+- Item name
+- Potential impact ($)
+- Likelihood: High / Medium / Low
+- Mitigation in place (yes/no, one line)
+
+**Decisions Needed:**
+- Decision statement (phrased as a question: "Do we approve Scenario B headcount?")
+- Owner of the decision
+- Deadline
+- Recommended answer (state a recommendation — do not leave blank)
+
+If there are no open decisions, say so explicitly: "No decisions required this period."
+
+---
+
+### Slide 5: Next Steps & Timeline
+**Purpose:** Leave the audience knowing exactly what happens next and who owns it.
+
+**Content to include:**
+A clean timeline or action table with:
+- Action item
+- Owner (name, not just role)
+- Due date
+- Status (if already in progress)
+
+Add a "Next Review" block at the bottom:
+- Date of next meeting
+- Pre-read owner and due date
+- Key question to be answered by then
+
+---
+
+## Sources to Use
+Pull content from (in priority order):
+1. Numbers, decisions, or notes provided directly in the conversation
+2. Meeting notes documents in OneDrive or SharePoint
+3. Emails from the past week referencing the relevant topic
+4. Prior version of a similar deck (for comparison and structure reference)
+5. Teams messages from the finance channel
+
+## Slide Design Principles
+- Maximum 5 bullet points per slide — if there's more content, cut it
+- Every slide has a clear header and a one-line "so what" subheader
+- No slide should require the presenter to explain what they're looking at
+- Numbers are always: actual first, comparison second, variance third
+- Traffic lights and directional arrows help the eye move faster than prose
+
+## Tone
+Executive. Confident. No hedge language ("it appears," "seems to suggest," "may potentially"). Every statement is either a fact, a clearly labeled estimate, or a clearly labeled recommendation. If something is unknown, say it's unknown and note when it will be resolved.
+
+## Delivery
+After building the deck, provide:
+1. The PowerPoint file
+2. A one-paragraph "presenter notes" summary in chat — the key things to say on each slide in spoken form, not reading the slides verbatim---
 name: vp-update-draft
 description: Gathers decisions made and key updates from email and Teams this week, then drafts a concise status email to the VP or senior leadership. Use when asked to draft a VP update, leadership update, or weekly status email.
 ---
@@ -260,44 +432,143 @@ Under 250 words. Only include items that actually happened or matter.
 
 ---
 
-### Skill 4 · Meeting Pre-Brief
+### Skill 4 · Month End Close Checklist
 
-`skills/meeting-pre-brief/SKILL.md`
+`skills/month-end-close-checklist/SKILL.md`
 
 ```markdown
 ---
-name: meeting-pre-brief
-description: Before a meeting on the calendar, pulls prior meeting notes, open items from attendees, and relevant recent emails. Use when asked to prep for a meeting, brief me before a meeting, or what's on for [meeting name].
+name: month-end-close-checklist
+description: Reads the close calendar, emails, and Teams to build a prioritized close checklist by owner with due dates. Posts the checklist to the finance Teams channel and sets up a daily 9am status ping until close is complete. Use when close starts, when asked to set up the close tracker, or when asked what's left to close.
 ---
 
-# Meeting Pre-Brief
+# Month-End Close Checklist
 
 ## Goal
-Walk into any meeting with full context — prior notes, outstanding items, what attendees have been working on — in one screen.
+Take the chaos of month-end close — emails in 6 threads, deadlines scattered across calendars, owners unclear — and turn it into a single source of truth that the whole team sees and updates. Run this at the start of close. It does the setup work so you can focus on the actual close.
 
-## Instructions
-1. Identify the next relevant upcoming meeting from the calendar. If a name is specified, use that one.
-2. Pull notes or action items from the most recent prior occurrence of the same meeting.
-3. Search emails from attendees in the past 7 days for related content.
-4. Check Teams for messages from attendees related to the meeting topic.
-5. List open items from prior meetings not yet marked complete.
+## Phase 1: Intelligence Gathering
+Before building the checklist, collect from these sources:
 
-## Output Format
-**Pre-Brief: [Meeting Name] — [Date/Time]**
+**Calendar:**
+- Any events in the next 2 weeks with "close," "subledger," "CFO package," "consolidation," or "[month] close" in the title
+- Extract: event name, date, time, attendees
 
-**Attendees:** [Names and roles]
+**Email (past 7 days and upcoming):**
+- Emails referencing close deadlines, subledger submissions, CFO package timing, or month-end
+- Extract: sender, deadline mentioned, task implied, any escalations
 
-**From last time:**
-- Decision: [What was decided]
-- Still open: [Item — Owner]
+**Teams — finance channel (past 5 days):**
+- Any messages about close status, outstanding items, blockers, or assignments
+- Extract: who said what, what task was referenced, any "I'll have it by [date]" commitments
 
-**What's happened since:**
-- [Key update — from whom — date]
+**SharePoint / OneDrive:**
+- Look for a prior month's close checklist or close calendar document
+- If found, use it as the template for task structure and ownership
 
-**Watch for:**
-- [Flag, risk, or agenda item worth tracking]
+## Phase 2: Build the Checklist
 
-One screen. Bullet points only. Deliver 30 minutes before the meeting if scheduled.
+Create a structured checklist with these columns:
+
+| # | Task | Owner | Due Date | Due Time | Dependencies | Status | Notes |
+|---|------|-------|----------|----------|--------------|--------|-------|
+
+**Standard close tasks to include (supplement with anything found in sources above):**
+
+**Week 1 — Subledger Close**
+- Accounts Payable subledger submission
+- Payroll accrual confirmation
+- Fixed assets / depreciation posting
+- Intercompany eliminations
+- Revenue recognition entries
+- Deferred revenue schedule
+- Warranty / reserves true-up
+- FX translation (if applicable)
+
+**Week 2 — Consolidation & Review**
+- Consolidated trial balance review
+- Management accounts first draft
+- Variance analysis vs. plan (link to Variance Flash Report skill)
+- CFO package draft
+- Controller review and sign-off
+- CFO package final submission
+
+**Cross-cutting (add owners from emails/Teams):**
+- Cash reconciliation
+- Bank reconciliation sign-off
+- Intercompany confirmation
+- Audit support items (if applicable)
+
+**Dependency logic:**
+- Mark any task that cannot start until another is complete with the dependency task number
+- Flag circular dependencies if found
+
+**Status values:**
+- ⬜ Not Started
+- 🟡 In Progress
+- ✅ Complete
+- 🔴 Overdue
+- ⏸️ Blocked
+
+## Phase 3: Ownership Assignment
+For each task, assign the owner based on:
+1. Explicit assignment found in emails or Teams
+2. Prior month's checklist ownership (if file was found)
+3. Role-based default (AP = Treasury/Accounting, Payroll = Payroll/HR Finance, Revenue Rec = FP&A, Consolidation = Controller)
+4. If owner cannot be determined: mark as "⚠️ Owner TBD" in red
+
+## Phase 4: Post to Teams
+After the checklist is built:
+
+1. Post a formatted summary to the Finance Teams channel with this structure:
+
+---
+**📋 [Month] Close — Tracking Starts Now**
+Close period: [start date] → [CFO package due date]
+
+**This week's critical deadlines:**
+- [Task] — [Owner] — Due [Date]
+- [Task] — [Owner] — Due [Date]
+
+**[X] tasks assigned | [X] owners | [X] items need owner confirmed**
+
+Full checklist: [link to file]
+
+---
+
+2. Tag each named owner with an @mention so they see their assignments
+3. Pin the message to the channel
+
+## Phase 5: Daily Status Ping (Schedule This)
+Set up a recurring daily message at 9:00am on each close business day that reads:
+
+---
+**☀️ Close Day [N] — Daily Status Check**
+[Date] | [X] days until CFO package due
+
+**Still open:**
+- [Task] — [Owner] — Due [Date] — [Days remaining/overdue]
+
+**Completed since yesterday:**
+- ✅ [Task] — [Owner]
+
+**Needs attention:**
+- 🔴 [Any overdue or at-risk items]
+
+---
+
+Continue the daily ping until all tasks are marked complete or the CFO package is submitted.
+
+## Output
+1. The complete checklist (offer as Excel or paste as formatted table in Teams)
+2. The Teams channel post (drafted and ready to send — ask for confirmation before posting)
+3. Confirmation that the daily 9am ping is scheduled
+
+## Important Behaviors
+- Never mark a task complete without evidence from email, Teams, or a direct statement in the conversation
+- Always flag tasks with no owner rather than guessing
+- If a deadline has already passed for an open task, mark it 🔴 immediately and flag it prominently
+- Ask before tagging individuals in Teams if names are uncertain
 ```
 
 ---
